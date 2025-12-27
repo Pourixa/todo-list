@@ -117,10 +117,21 @@ button:hover {
 .viewport {
   background-color: var(--alt-color);
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr 1fr 1fr;
+  grid-auto-columns: min-content;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-auto-rows: min-content;
   gap: 1rem;
   padding: 2rem;
+}
+.addtodo {
+  font-size: 250%;
+  font-weight: bold;
+}
+.prioslect {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
 }
 
 .project {
@@ -128,6 +139,7 @@ button:hover {
   background-color: var(--logo-color);
   grid-template-columns: 1fr;
   grid-template-rows: 1fr 1fr 2fr 1fr 1fr;
+  padding: 0.5rem;
 }
 .project > div:last-child {
   display: flex;
@@ -139,33 +151,33 @@ button:hover {
   cursor: pointer;
   fill: var(--primary-color);
 }
-#title,
-#due,
-#des {
+.title,
+.due,
+.des {
   background-color: var(--logo-color);
   border: none;
   outline: none;
   transition: all ease 50ms;
 }
 
-#title {
+.title {
   font-weight: bold;
   font-size: 1.5rem;
   color: black;
   margin-bottom: 2px;
 }
 
-#due {
+.due {
   font-size: 1rem;
   color: black;
 }
 
-#des {
+.des {
   resize: none;
 }
 
-#title:focus,
-#due:focus,
-#des:focus {
+.title:focus,
+.due:focus,
+.des:focus {
   outline: #feeac9 solid 2px;
 }
