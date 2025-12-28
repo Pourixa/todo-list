@@ -2,7 +2,11 @@ class sidebarProject {
   getProjects() {
     // with Local storage
   }
-  static makeProject(Name) {
+  static createProject() {
+    makeProjectButton = document.querySelector(".sidebar > button");
+    makeProjectButton.addEventListener("click", (e) => this.#makeProject());
+  }
+  static #makeProject(Name = "Title") {
     const project = document.createElement("div");
     const slider = this.#makeSliderSVG();
     const name = this.#createProjectName(Name);
@@ -33,7 +37,8 @@ class sidebarProject {
     return slider;
   }
   static #createProjectName(Name) {
-    const name = document.createElement("li");
+    const name = document.createElement("input");
+    name.type = "text";
     name.textContent = Name;
     return name;
   }
