@@ -65,6 +65,7 @@ body {
   border-right: 2px black solid;
 }
 .projectslist {
+  padding-top: 1rem;
   padding-right: 1rem;
   overflow-y: auto;
   overflow-x: hidden;

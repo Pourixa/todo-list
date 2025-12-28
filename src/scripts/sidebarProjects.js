@@ -1,3 +1,5 @@
+import { switchManager } from "./domSwithcer";
+
 class sidebarProject {
   static #makeProjectButton = document.querySelector(".sidebar > button");
   static #projectList = document.querySelector(".projectslist > ul");
@@ -18,6 +20,9 @@ class sidebarProject {
     project.appendChild(slider);
     project.appendChild(name);
     project.appendChild(del);
+    project.addEventListener("click", (e) =>
+      switchManager.switchProjects(e.target)
+    );
     return project;
   }
   static #makeSliderSVG() {
@@ -62,6 +67,8 @@ class sidebarProject {
     del.setAttribute("viewBox", "0 -960 960 960");
     del.setAttribute("width", "24px");
     del.setAttribute("fill", "#000000");
+    del.classList.add("del");
+    delPath.classList.add("del");
     del.appendChild(delPath);
     del.addEventListener("click", (e) =>
       this.#delProject(e.target.parentElement)
