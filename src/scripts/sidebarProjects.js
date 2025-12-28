@@ -1,15 +1,19 @@
 class sidebarProject {
+  static #makeProjectButton = document.querySelector(".sidebar > button");
+  static #projectList = document.querySelector(".projectslist > ul");
   getProjects() {
     // with Local storage
   }
   static createProject() {
-    makeProjectButton = document.querySelector(".sidebar > button");
-    makeProjectButton.addEventListener("click", (e) => this.#makeProject());
+    sidebarProject.#makeProjectButton.addEventListener("click", (e) => {
+      const project = this.#makeProject();
+      sidebarProject.#projectList.appendChild(project);
+    });
   }
-  static #makeProject(Name = "Title") {
+  static #makeProject() {
     const project = document.createElement("div");
     const slider = this.#makeSliderSVG();
-    const name = this.#createProjectName(Name);
+    const name = this.#createProjectName();
     const del = this.#createDeleteSVG();
     project.appendChild(slider);
     project.appendChild(name);
@@ -36,10 +40,12 @@ class sidebarProject {
     slider.appendChild(sliderPath);
     return slider;
   }
-  static #createProjectName(Name) {
+  static #createProjectName() {
     const name = document.createElement("input");
     name.type = "text";
-    name.textContent = Name;
+    name.name = "title";
+    name.setAttribute("value", "Title");
+    name.textContent = "Title";
     return name;
   }
   static #createDeleteSVG() {
@@ -57,11 +63,14 @@ class sidebarProject {
     del.setAttribute("width", "24px");
     del.setAttribute("fill", "#000000");
     del.appendChild(delPath);
-    del.addEventListener("click", (e) => this.#delProject(e));
+    del.addEventListener("click", (e) =>
+      this.#delProject(e.target.parentElement)
+    );
     return del;
   }
-  static #delProject(event) {
-    // delete project
+  static #delProject(targetParent) {
+    if (targetParent.parentElement.tagName == "UL") targetParent.remove();
+    else targetParent.parentElement.remove();
   }
 }
 

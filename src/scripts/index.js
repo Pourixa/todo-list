@@ -1,4 +1,4 @@
 import "../style.css";
-import { TODO } from "./viewportTodos";
+import { sidebarProject } from "./sidebarProjects";
 
-console.log(TODO.makeTODO());
+sidebarProject.createProject();

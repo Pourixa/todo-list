@@ -64,6 +64,14 @@ body {
   gap: 2rem;
   border-right: 2px black solid;
 }
+.projectslist {
+  padding-right: 1rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-gutter: 1rem;
+  scrollbar-color: var(--primary-color) var(--alt-color);
+}
 .upcoming {
   border-bottom: black 2px solid;
   padding-bottom: 1rem;
@@ -92,11 +100,21 @@ ul > div > svg:last-child {
 ul > div > svg:last-child:hover {
   cursor: pointer;
 }
-li {
+ul > div > input {
+  background-color: var(--primary-color);
+  border: none;
+  outline: none;
+  transition: all ease 50ms;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
   display: flex;
-  list-style-type: none;
-  padding-left: 8px;
+  justify-content: center;
   align-items: center;
+}
+ul > div > input:focus {
+  outline: var(--alt-color) solid 2px;
 }
 
 .viewport {
