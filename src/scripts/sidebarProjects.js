@@ -1,15 +1,18 @@
 import { switchManager } from "./domSwithcer";
+import { v4 as uuidv4 } from "uuid";
+import { manageArray } from "./arrayManager";
 
 class sidebarProject {
   static #makeProjectButton = document.querySelector(".sidebar > button");
   static #projectList = document.querySelector(".projectslist > ul");
+  static #projects = [];
   getProjects() {
     // with Local storage
   }
   static createProject() {
-    sidebarProject.#makeProjectButton.addEventListener("click", (e) => {
+    this.#makeProjectButton.addEventListener("click", (e) => {
       const project = this.#makeProject();
-      sidebarProject.#projectList.appendChild(project);
+      this.#projectList.appendChild(project);
     });
   }
   static #makeProject() {
@@ -23,7 +26,15 @@ class sidebarProject {
     project.addEventListener("click", (e) =>
       switchManager.switchProjects(e.target)
     );
+    const id = this.#addtoProjectArray(project);
+    project.id = id;
     return project;
+  }
+  static #addtoProjectArray(project) {
+    const uuid = uuidv4();
+    const obj = { id: uuid, project: project, todos: {} };
+    this.#projects.push(obj);
+    return uuid;
   }
   static #makeSliderSVG() {
     const slider = document.createElementNS(
@@ -76,8 +87,23 @@ class sidebarProject {
     return del;
   }
   static #delProject(targetParent) {
-    if (targetParent.parentElement.tagName == "UL") targetParent.remove();
-    else targetParent.parentElement.remove();
+    if (targetParent.parentElement.tagName == "UL") {
+      targetParent.remove();
+      //delete from array
+      manageArray.delByIndex(
+        this.#projects,
+        manageArray.findByID(this.#projects, targetParent.id)
+      );
+      switchManager.setActiveNull(targetParent.id);
+    } else {
+      targetParent.parentElement.remove();
+      //delete from array
+      manageArray.delByIndex(
+        this.#projects,
+        manageArray.findByID(this.#projects, targetParent.parentElement.id)
+      );
+      switchManager.setActiveNull(targetParent.parentElement.id);
+    }
   }
 }
 
