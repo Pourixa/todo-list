@@ -2,6 +2,11 @@ const date = new Date();
 const day = date.getDate();
 const month = date.getMonth() + 1;
 const year = date.getFullYear();
+import { v4 as uuidv4 } from "uuid";
+import { TODOManager } from "./todoManager";
+import { switchManager } from "./domSwithcer";
+import { manageArray } from "./arrayManager";
+import { sidebarProject } from "./sidebarProjects";
 
 class TODO {
   static makeTODO(
@@ -19,16 +24,46 @@ class TODO {
     const dueSpan = this.#makeDue(date);
     // Description
     const textarea = this.#makeTextarea(des);
-
     // Priority section
-    const prioSelect = this.#makePriority(prio);
 
     // Icons container
     const iconsDiv = this.#makeIcons();
     // Assemble project
-    project.append(title, dueSpan, textarea, prioSelect, iconsDiv);
 
-    return project;
+    const id = uuidv4();
+    project.id = id;
+    const prioSelect = this.#makePriority(id);
+    prioSelect.addEventListener("click", (e) => {
+      const projects = sidebarProject.getProjectsArray();
+      const projectind = manageArray.findByID(
+        projects,
+        switchManager.getActiveID()
+      );
+      const todoid = manageArray.findByID(
+        projects[projectind].todos,
+        this.#findIDFromClick(e.target)
+      );
+      const prioValue = TODOManager.getPriority(id);
+
+      sidebarProject.updateProjectPriority(projectind, todoid, prioValue);
+    });
+    project.append(title, dueSpan, textarea, prioSelect, iconsDiv);
+    return [
+      project,
+      {
+        title: Title,
+        dueDate: date,
+        des: des,
+        priority: prio,
+        done: false,
+        id: id,
+      },
+    ];
+  }
+  static #findIDFromClick(event) {
+    if (event.parentElement.className == "project")
+      return event.parentElement.id;
+    else return event.parentElement.parentElement.id;
   }
   static #makeTitle(Title) {
     const title = document.createElement("input");
@@ -58,30 +93,27 @@ class TODO {
     textarea.textContent = Description;
     return textarea;
   }
-  static #makePriority(Priority) {
-    if (Priority == undefined) {
-      const prioSelect = document.createElement("div");
-      prioSelect.className = "prioslect";
+  static #makePriority(prioid) {
+    const prioSelect = document.createElement("div");
+    prioSelect.className = "prioslect";
 
-      function createRadio(labelText, className) {
-        const label = document.createElement("label");
-        label.textContent = labelText;
+    function createRadio(labelText, className) {
+      const label = document.createElement("label");
+      label.textContent = labelText;
 
-        const input = document.createElement("input");
-        input.type = "radio";
-        input.name = "prio";
-        input.className = className;
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = prioid;
+      input.className = className;
 
-        prioSelect.append(label, input);
-      }
-
-      createRadio("Low", "low");
-      createRadio("Medium", "med");
-      createRadio("High", "high");
-      return prioSelect;
-    } else {
-      // add logic here
+      prioSelect.append(label, input);
     }
+
+    createRadio("Low", "low");
+    createRadio("Medium", "med");
+    createRadio("High", "high");
+
+    return prioSelect;
   }
   static #makeIcons() {
     const iconsDiv = document.createElement("div");

@@ -1,13 +1,18 @@
 import { switchManager } from "./domSwithcer";
 import { v4 as uuidv4 } from "uuid";
 import { manageArray } from "./arrayManager";
-
 class sidebarProject {
   static #makeProjectButton = document.querySelector(".sidebar > button");
   static #projectList = document.querySelector(".projectslist > ul");
   static #projects = [];
   getProjects() {
     // with Local storage
+  }
+  static getProjectsArray() {
+    return this.#projects;
+  }
+  static updateProjectPriority(ind, todoid, value) {
+    this.#projects[ind].todos[todoid].priority = value;
   }
   static createProject() {
     this.#makeProjectButton.addEventListener("click", (e) => {
@@ -32,7 +37,7 @@ class sidebarProject {
   }
   static #addtoProjectArray(project) {
     const uuid = uuidv4();
-    const obj = { id: uuid, project: project, todos: {} };
+    const obj = { id: uuid, project: project, todos: [] };
     this.#projects.push(obj);
     return uuid;
   }
@@ -94,6 +99,7 @@ class sidebarProject {
         this.#projects,
         manageArray.findByID(this.#projects, targetParent.id)
       );
+      switchManager.removeAddButton(targetParent.id);
       switchManager.setActiveNull(targetParent.id);
     } else {
       targetParent.parentElement.remove();
@@ -102,8 +108,14 @@ class sidebarProject {
         this.#projects,
         manageArray.findByID(this.#projects, targetParent.parentElement.id)
       );
+      switchManager.removeAddButton(targetParent.parentElement.id);
       switchManager.setActiveNull(targetParent.parentElement.id);
     }
+  }
+  static addTODOToProject(id, todoObj) {
+    this.#projects[manageArray.findByID(this.#projects, id)].todos.push(
+      todoObj
+    );
   }
 }
 

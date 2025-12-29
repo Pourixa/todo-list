@@ -12,6 +12,12 @@ class manageArray {
   static delByIndex(array, ind) {
     array.splice(ind, 1);
   }
+  static getAllTODOS(array) {
+    let todos = [];
+    for (let i = 0; i < array.length; i++) {
+      for (let j = 0; j < array[i].length; j++) todos.push(array[i][j]);
+    }
+  }
 }
 
 export { manageArray };
