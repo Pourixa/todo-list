@@ -14,6 +14,23 @@ class sidebarProject {
   static updateProjectPriority(ind, todoid, value) {
     this.#projects[ind].todos[todoid].priority = value;
   }
+  static updateTitle(ind, todoid, value) {
+    this.#projects[ind].todos[todoid].title = value;
+  }
+  static updateDue(ind, todoid, value) {
+    this.#projects[ind].todos[todoid].dueDate = value;
+  }
+  static updateDes(ind, todoid, value) {
+    this.#projects[ind].todos[todoid].des = value;
+  }
+  static updateDone(ind, todoid) {
+    let value = this.#projects[ind].todos[todoid].done;
+    this.#projects[ind].todos[todoid].done = !value;
+    return !value;
+  }
+  static delTodo(ind, todoid) {
+    manageArray.delByIndex(this.#projects[ind].todos, todoid);
+  }
   static createProject() {
     this.#makeProjectButton.addEventListener("click", (e) => {
       const project = this.#makeProject();

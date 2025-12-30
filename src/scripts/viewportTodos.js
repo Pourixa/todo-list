@@ -21,33 +21,46 @@ class TODO {
     // Title input
     const title = this.#makeTitle(Title);
     // Due date
-    const dueSpan = this.#makeDue(date);
+    const [dueSpan, dueInput] = this.#makeDue(date);
     // Description
     const textarea = this.#makeTextarea(des);
     // Priority section
-
     // Icons container
     const iconsDiv = this.#makeIcons();
-    // Assemble project
+    // ID
 
     const id = uuidv4();
     project.id = id;
+
+    ////////////////////////
+    title.addEventListener("blur", (e) => {
+      const titleValue = TODOManager.getTitle(id);
+      const [projectind, todoid] = this.#getProjectIndandTodoID(e);
+      sidebarProject.updateTitle(projectind, todoid, titleValue);
+    });
+    /////////////////////////
+    dueInput.addEventListener("blur", (e) => {
+      const dueValue = TODOManager.getDue(id);
+      const [projectind, todoid] = this.#getProjectIndandTodoID(e);
+      sidebarProject.updateDue(projectind, todoid, dueValue);
+    });
+    /////////////////////////
+    textarea.addEventListener("blur", (e) => {
+      const desValue = TODOManager.getDes(id);
+      const [projectind, todoid] = this.#getProjectIndandTodoID(e);
+      sidebarProject.updateDes(projectind, todoid, desValue);
+    });
+    /////////////////////////
     const prioSelect = this.#makePriority(id);
     prioSelect.addEventListener("click", (e) => {
-      const projects = sidebarProject.getProjectsArray();
-      const projectind = manageArray.findByID(
-        projects,
-        switchManager.getActiveID()
-      );
-      const todoid = manageArray.findByID(
-        projects[projectind].todos,
-        this.#findIDFromClick(e.target)
-      );
       const prioValue = TODOManager.getPriority(id);
-
+      const [projectind, todoid] = this.#getProjectIndandTodoID(e);
       sidebarProject.updateProjectPriority(projectind, todoid, prioValue);
     });
+    ////////////////////
+
     project.append(title, dueSpan, textarea, prioSelect, iconsDiv);
+
     return [
       project,
       {
@@ -59,6 +72,20 @@ class TODO {
         id: id,
       },
     ];
+  }
+
+  static #getProjectIndandTodoID(e) {
+    const projects = sidebarProject.getProjectsArray();
+    const projectind = manageArray.findByID(
+      projects,
+      switchManager.getActiveID()
+    );
+    const todoid = manageArray.findByID(
+      projects[projectind].todos,
+      this.#findIDFromClick(e.target)
+    );
+
+    return [projectind, todoid];
   }
   static #findIDFromClick(event) {
     if (event.parentElement.className == "project")
@@ -84,7 +111,7 @@ class TODO {
     dueInput.setAttribute("value", date);
 
     dueSpan.appendChild(dueInput);
-    return dueSpan;
+    return [dueSpan, dueInput];
   }
   static #makeTextarea(Description) {
     const textarea = document.createElement("textarea");
@@ -138,7 +165,7 @@ class TODO {
     );
     checkSVG.appendChild(checkPath);
 
-    checkSVG.addEventListener("click", (e) => this.#markAsDone(e));
+    checkSVG.addEventListener("click", (e) => this.#switchDone(e));
 
     const deleteSVG = document.createElementNS(
       "http://www.w3.org/2000/svg",
@@ -163,12 +190,57 @@ class TODO {
     iconsDiv.append(checkSVG, deleteSVG);
     return iconsDiv;
   }
-  static #markAsDone(event) {
-    //somthing here
+  static #switchDone(e) {
+    const projects = sidebarProject.getProjectsArray();
+    const projectind = manageArray.findByID(
+      projects,
+      switchManager.getActiveID()
+    );
+    let todoid;
+    if (e.target.tagName == "svg") {
+      todoid = e.target.parentElement.parentElement.id;
+      e = e.target;
+    } else {
+      todoid = e.target.parentElement.parentElement.parentElement.id;
+      e = e.target.parentElement;
+    }
+
+    todoid = manageArray.findByID(projects[projectind].todos, todoid);
+    const state = sidebarProject.updateDone(projectind, todoid);
+    if (state) {
+      this.#marksasDoneIcon(e);
+    } else {
+      this.#markasUndoneIcon(e);
+    }
   }
-  static #delTODO(event) {
-    // somthing here
+  static #marksasDoneIcon(e) {
+    e.firstChild.setAttribute(
+      "d",
+      "M873-88 609-352 495-238 269-464l56-58 170 170 56-56-414-414 56-58 736 736-56 56ZM269-238 43-464l56-56 170 170 56 56-56 56Zm452-226-56-56 196-196 58 54-198 198ZM607-578l-56-56 86-86 56 56-86 86Z"
+    );
+  }
+  static #markasUndoneIcon(e) {
+    e.firstChild.setAttribute(
+      "d",
+      "M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+    );
+  }
+  static #delTODO(e) {
+    const projects = sidebarProject.getProjectsArray();
+    const projectind = manageArray.findByID(
+      projects,
+      switchManager.getActiveID()
+    );
+    let todoid;
+    if (e.target.tagName == "svg") {
+      todoid = e.target.parentElement.parentElement.id;
+    } else {
+      todoid = e.target.parentElement.parentElement.parentElement.id;
+    }
+    const todo = document.getElementById(`${todoid}`);
+    todo.remove();
+    todoid = manageArray.findByID(projects[projectind].todos, todoid);
+    sidebarProject.delTodo(projectind, todoid);
   }
 }
-
 export { TODO };

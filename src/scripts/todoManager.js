@@ -9,5 +9,23 @@ class TODOManager {
       }
     }
   }
+  static getTitle(todoid) {
+    const title = document.getElementById(todoid).firstChild;
+    {
+      return title.value;
+    }
+  }
+  static getDue(todoid) {
+    const due = document.getElementById(todoid).children[1].lastChild;
+    {
+      return due.value;
+    }
+  }
+  static getDes(todoid) {
+    const due = document.getElementById(todoid).children[2];
+    {
+      return due.value;
+    }
+  }
 }
 export { TODOManager };
