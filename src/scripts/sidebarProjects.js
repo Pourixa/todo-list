@@ -54,7 +54,7 @@ class sidebarProject {
   }
   static #addtoProjectArray(project) {
     const uuid = uuidv4();
-    const obj = { id: uuid, project: project, todos: [] };
+    const obj = { id: uuid, project: project, name: "Title", todos: [] };
     this.#projects.push(obj);
     return uuid;
   }
@@ -84,7 +84,16 @@ class sidebarProject {
     name.name = "title";
     name.setAttribute("value", "Title");
     name.textContent = "Title";
+    name.addEventListener("blur", (e) => {
+      const value = e.target.value;
+      this.#updateName(e.target.parentElement.id, value);
+    });
     return name;
+  }
+  static #updateName(projectID, value) {
+    const projects = sidebarProject.getProjectsArray();
+    const projectind = manageArray.findByID(projects, projectID);
+    this.#projects[projectind].name = value;
   }
   static #createDeleteSVG() {
     const del = document.createElementNS("http://www.w3.org/2000/svg", "svg");

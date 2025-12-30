@@ -94,6 +94,7 @@ ul > div {
   margin-bottom: 8px;
   justify-content: start;
   grid-template-columns: 0.25fr 4fr 0.5fr;
+  border-radius: 5px;
 }
 ul > div > svg:last-child {
   justify-self: end;
@@ -104,12 +105,14 @@ ul > div > svg:last-child:hover {
 ul > div > input {
   background-color: var(--primary-color);
   border: none;
+  font-size: 1rem;
   outline: none;
   transition: all ease 50ms;
   margin-left: 0.5rem;
   margin-right: 0.5rem;
   padding-left: 0.5rem;
   padding-right: 0.5rem;
+  margin-top: 3px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -154,6 +157,7 @@ button:hover {
 }
 
 .project {
+  border-radius: 10px;
   display: grid;
   background-color: var(--logo-color);
   grid-template-columns: 1fr;
