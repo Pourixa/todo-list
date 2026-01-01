@@ -1,5 +1,6 @@
+import { manageArray } from "./arrayManager";
 import { viewportManager } from "./mangeViewport";
-
+import { sidebarProject } from "./sidebarProjects";
 class switchManager {
   static #active = undefined;
   static switchProjects(target) {
@@ -34,6 +35,7 @@ class switchManager {
     target.style.backgroundColor = "";
     target.children[1].style.backgroundColor = "";
   }
+
   static setActiveNull(id) {
     if (this.#active == `${id}`) this.#active = undefined;
   }

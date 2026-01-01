@@ -123,6 +123,11 @@ ul > div > input:focus {
 
 .viewport {
   grid-area: viewport;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-gutter: 1rem;
+  scrollbar-color: var(--primary-color) var(--alt-color);
 }
 button {
   background-color: var(--logo-color);

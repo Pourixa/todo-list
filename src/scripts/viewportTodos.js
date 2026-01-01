@@ -13,7 +13,9 @@ class TODO {
     Title = "Title",
     date = `${year}-${month}-${day + 1}`,
     des = "Task Description",
-    prio = undefined
+    prio = undefined,
+    done = false,
+    id = uuidv4()
   ) {
     const project = document.createElement("div");
     project.className = "project";
@@ -26,10 +28,8 @@ class TODO {
     const textarea = this.#makeTextarea(des);
     // Priority section
     // Icons container
-    const iconsDiv = this.#makeIcons();
+    const iconsDiv = this.#makeIcons(done);
     // ID
-
-    const id = uuidv4();
     project.id = id;
 
     ////////////////////////
@@ -51,7 +51,7 @@ class TODO {
       sidebarProject.updateDes(projectind, todoid, desValue);
     });
     /////////////////////////
-    const prioSelect = this.#makePriority(id);
+    const prioSelect = this.#makePriority(id, prio);
     prioSelect.addEventListener("click", (e) => {
       const prioValue = TODOManager.getPriority(id);
       const [projectind, todoid] = this.#getProjectIndandTodoID(e);
@@ -68,7 +68,7 @@ class TODO {
         dueDate: date,
         des: des,
         priority: prio,
-        done: false,
+        done: done,
         id: id,
       },
     ];
@@ -120,7 +120,7 @@ class TODO {
     textarea.textContent = Description;
     return textarea;
   }
-  static #makePriority(prioid) {
+  static #makePriority(prioid, prio) {
     const prioSelect = document.createElement("div");
     prioSelect.className = "prioslect";
 
@@ -132,7 +132,7 @@ class TODO {
       input.type = "radio";
       input.name = prioid;
       input.className = className;
-
+      if (labelText == prio) input.checked = true;
       prioSelect.append(label, input);
     }
 
@@ -142,7 +142,7 @@ class TODO {
 
     return prioSelect;
   }
-  static #makeIcons() {
+  static #makeIcons(done) {
     const iconsDiv = document.createElement("div");
 
     const checkSVG = document.createElementNS(
@@ -159,10 +159,17 @@ class TODO {
       "http://www.w3.org/2000/svg",
       "path"
     );
-    checkPath.setAttribute(
-      "d",
-      "M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
-    );
+    if (done) {
+      checkPath.setAttribute(
+        "d",
+        "M873-88 609-352 495-238 269-464l56-58 170 170 56-56-414-414 56-58 736 736-56 56ZM269-238 43-464l56-56 170 170 56 56-56 56Zm452-226-56-56 196-196 58 54-198 198ZM607-578l-56-56 86-86 56 56-86 86Z"
+      );
+    } else {
+      checkPath.setAttribute(
+        "d",
+        "M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+      );
+    }
     checkSVG.appendChild(checkPath);
 
     checkSVG.addEventListener("click", (e) => this.#switchDone(e));

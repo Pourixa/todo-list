@@ -15,6 +15,17 @@ class viewportManager {
   static #showTODOS(id) {
     const array = sidebarProject.getProjectsArray();
     const ind = manageArray.findByID(array, id);
+    for (let i = 0; i < array[ind].todos.length; i++) {
+      const [todo, _] = TODO.makeTODO(
+        array[ind].todos[i].title,
+        array[ind].todos[i].dueDate,
+        array[ind].todos[i].des,
+        array[ind].todos[i].priority,
+        array[ind].todos[i].done,
+        array[ind].todos[i].id
+      );
+      this.#viewport.appendChild(todo);
+    }
   }
   static #createMakeTODOButton(id) {
     const button = document.createElement("button");

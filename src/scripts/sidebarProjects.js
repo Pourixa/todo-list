@@ -1,41 +1,72 @@
 import { switchManager } from "./domSwithcer";
 import { v4 as uuidv4 } from "uuid";
 import { manageArray } from "./arrayManager";
+import { storageManager } from "./managelocalstorage";
 class sidebarProject {
   static #makeProjectButton = document.querySelector(".sidebar > button");
   static #projectList = document.querySelector(".projectslist > ul");
   static #projects = [];
-  getProjects() {
-    // with Local storage
+
+  static getProjects() {
+    const projects = storageManager.getProjectsfromStorage();
+    if (projects != null) this.#projects = projects;
+    else this.#projects = [];
   }
   static getProjectsArray() {
     return this.#projects;
   }
   static updateProjectPriority(ind, todoid, value) {
     this.#projects[ind].todos[todoid].priority = value;
+    storageManager.saveProjectstoStorage(this.#projects);
   }
   static updateTitle(ind, todoid, value) {
     this.#projects[ind].todos[todoid].title = value;
+    storageManager.saveProjectstoStorage(this.#projects);
   }
   static updateDue(ind, todoid, value) {
     this.#projects[ind].todos[todoid].dueDate = value;
+    storageManager.saveProjectstoStorage(this.#projects);
   }
   static updateDes(ind, todoid, value) {
     this.#projects[ind].todos[todoid].des = value;
+    storageManager.saveProjectstoStorage(this.#projects);
   }
   static updateDone(ind, todoid) {
     let value = this.#projects[ind].todos[todoid].done;
     this.#projects[ind].todos[todoid].done = !value;
+    storageManager.saveProjectstoStorage(this.#projects);
     return !value;
   }
   static delTodo(ind, todoid) {
     manageArray.delByIndex(this.#projects[ind].todos, todoid);
+    storageManager.saveProjectstoStorage(this.#projects);
   }
   static createProject() {
     this.#makeProjectButton.addEventListener("click", (e) => {
       const project = this.#makeProject();
       this.#projectList.appendChild(project);
     });
+  }
+  static showProjects() {
+    for (let i = 0; i < this.#projects.length; i++) {
+      const project = this.#makeProjectsFromObj(this.#projects[i]);
+      this.#projectList.appendChild(project);
+    }
+  }
+  static #makeProjectsFromObj(item) {
+    const project = document.createElement("div");
+    const slider = this.#makeSliderSVG();
+    const name = this.#createProjectName(item.name);
+    const del = this.#createDeleteSVG();
+    project.appendChild(slider);
+    project.appendChild(name);
+    project.appendChild(del);
+    project.addEventListener("click", (e) =>
+      switchManager.switchProjects(e.target)
+    );
+    const id = item.id;
+    project.id = id;
+    return project;
   }
   static #makeProject() {
     const project = document.createElement("div");
@@ -48,14 +79,15 @@ class sidebarProject {
     project.addEventListener("click", (e) =>
       switchManager.switchProjects(e.target)
     );
-    const id = this.#addtoProjectArray(project);
+    const id = this.#addtoProjectArray();
     project.id = id;
     return project;
   }
-  static #addtoProjectArray(project) {
+  static #addtoProjectArray() {
     const uuid = uuidv4();
-    const obj = { id: uuid, project: project, name: "Title", todos: [] };
+    const obj = { id: uuid, name: "Title", todos: [] };
     this.#projects.push(obj);
+    storageManager.saveProjectstoStorage(this.#projects);
     return uuid;
   }
   static #makeSliderSVG() {
@@ -78,12 +110,12 @@ class sidebarProject {
     slider.appendChild(sliderPath);
     return slider;
   }
-  static #createProjectName() {
+  static #createProjectName(Name = "Title") {
     const name = document.createElement("input");
     name.type = "text";
-    name.name = "title";
-    name.setAttribute("value", "Title");
-    name.textContent = "Title";
+    name.name = Name;
+    name.setAttribute("value", Name);
+    name.textContent = Name;
     name.addEventListener("blur", (e) => {
       const value = e.target.value;
       this.#updateName(e.target.parentElement.id, value);
@@ -94,6 +126,7 @@ class sidebarProject {
     const projects = sidebarProject.getProjectsArray();
     const projectind = manageArray.findByID(projects, projectID);
     this.#projects[projectind].name = value;
+    storageManager.saveProjectstoStorage(this.#projects);
   }
   static #createDeleteSVG() {
     const del = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -137,11 +170,13 @@ class sidebarProject {
       switchManager.removeAddButton(targetParent.parentElement.id);
       switchManager.setActiveNull(targetParent.parentElement.id);
     }
+    storageManager.saveProjectstoStorage(this.#projects);
   }
   static addTODOToProject(id, todoObj) {
     this.#projects[manageArray.findByID(this.#projects, id)].todos.push(
       todoObj
     );
+    storageManager.saveProjectstoStorage(this.#projects);
   }
 }
 
